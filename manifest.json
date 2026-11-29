@@ -1,0 +1,16 @@
+{
+  "name": "骰行绘途",
+  "short_name": "骰行绘途",
+  "description": "国家公园：骰行绘途 的电子规则书、规则问答与单人计分板",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4EFE3",
+  "theme_color": "#2F5D50",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
