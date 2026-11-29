@@ -309,10 +309,27 @@ export default function App() {
 
   useEffect(() => {
     if (!jump) return;
-    const timer = setTimeout(() => {
-      _optionalChain([document, 'access', _8 => _8.getElementById, 'call', _9 => _9(`sec-${openSection}`), 'optionalAccess', _10 => _10.scrollIntoView, 'call', _11 => _11({ behavior: 'smooth', block: 'start' })]);
-    }, 80);
-    return () => clearTimeout(timer);
+    let cancelled = false;
+    let attempts = 0;
+    let timer;
+    const go = () => {
+      if (cancelled) return;
+      const target = document.getElementById(`sec-${openSection}`);
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 10;
+        window.scrollTo({ top: Math.max(0, top) });
+        // The section may still be settling right after a tab switch; one
+        // correction after layout is cheaper than a wrong-looking jump.
+        if (attempts++ < 2) timer = setTimeout(go, 180);
+        return;
+      }
+      if (attempts++ < 12) timer = setTimeout(go, 80);
+    };
+    timer = setTimeout(go, 150);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [jump, openSection]);
 
   const openRule = (sectionId) => {
