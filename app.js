@@ -1,7 +1,7 @@
 import {jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs} from "react/jsx-runtime"; function _optionalChain(ops) { let lastAccessLHS = undefined; let value = ops[0]; let i = 1; while (i < ops.length) { const op = ops[i]; const fn = ops[i + 1]; i += 2; if ((op === 'optionalAccess' || op === 'optionalCall') && value == null) { return undefined; } if (op === 'access' || op === 'optionalAccess') { lastAccessLHS = value; value = fn(value); } else if (op === 'call' || op === 'optionalCall') { value = fn((...args) => value.call(lastAccessLHS, ...args)); lastAccessLHS = undefined; } } return value; }import { useEffect, useMemo, useState } from 'react';
-import { SECTIONS, PARKS, parkByKey } from './rules.js';
-import { FAQS, CATS, searchFaqs, searchRuleSections, searchRules, snippet } from './qa.js';
-import Solo from './solo.js';
+import { SECTIONS, PARKS, parkByKey } from './rules.js?v=mx1rc2g4';
+import { FAQS, CATS, searchFaqs, searchRuleSections, searchRules, snippet } from './qa.js?v=mx1rc2g4';
+import Solo from './solo.js?v=mx1rc2g4';
 
 const TAB_KEY = 'parkdice.tab.v1';
 
