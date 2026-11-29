@@ -1,5 +1,5 @@
 import {jsxs as _jsxs, jsx as _jsx, Fragment as _Fragment} from "react/jsx-runtime"; function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }import { useEffect, useState } from 'react';
-import { PARKS } from './rules.js';
+import { PARKS } from './rules.js?v=mx1rc2g4';
 
 const KEY = 'parkdice.solo.v1';
 const HIST_KEY = 'parkdice.history.v1';
